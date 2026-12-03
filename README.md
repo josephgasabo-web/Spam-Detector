@@ -10,7 +10,39 @@ A Python command-line tool that classifies messages as spam or legitimate with a
 - **Safety net.** When the model says "OK" but 3+ phishing patterns appear, the message is marked **Suspicious** instead of passing silently
 - **Email header analysis.** SPF, DKIM and DMARC results, Reply-To domain mismatches, and risky domains such as `.xyz` or `.zip`
 - **Explainability.** Lists the exact trigger words, matched as whole words, so "window" never counts as "win"
+## ⚡ Try it in 2 minutes
 
+**In your browser (no install):** click the green **Code** button → **Codespaces** → **Create codespace on main**. When the terminal opens, run:
+
+```bash
+pip install transformers torch pandas scikit-learn
+python spam_detector.py
+```
+
+**On your computer (Python 3.8+):**
+
+```bash
+git clone https://github.com/YOUR_USERNAME/spam-detector.git
+cd spam-detector
+pip install transformers torch pandas scikit-learn
+python spam_detector.py
+```
+
+The first run downloads a small 17 MB model and then analyzes 5 sample messages automatically.
+
+**Things to try:**
+- Paste a phishing-style message:
+  `Kindly be advised that your account has been suspended. Verify your identity immediately.`
+- Paste a normal one: `Can you send me the notes from class?`
+- Type `header`, paste the lines below, then press Enter on an empty line:
+  ```
+  From: PayPal <support@paypal.com>
+  Reply-To: help@paypal-secure.xyz
+  Authentication-Results: spf=fail dkim=pass dmarc=fail
+  ```
+- Type `quit` to exit
+
+> On a Mac, use `python3` and `pip3` instead of `python` and `pip`.
 ## 🧠 How It Works
 
 ```
