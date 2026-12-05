@@ -22,7 +22,7 @@ python spam_detector.py
 **On your computer (Python 3.8+):**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/spam-detector.git
+git clone https://github.com/josephgasabo-web/spam-detector.git
 cd spam-detector
 pip install transformers torch pandas scikit-learn
 python spam_detector.py
