@@ -4,7 +4,7 @@ Author: Joseph Coclet Gasabo
 Updated: December 2026
 
 Message classifier combining:
-  - A small transformer model (BERT-Tiny fine-tuned for SMS spam)
+  - A small transformer model (BERT-Tiny, fine-tuned by me on SMS spam: train_bert.py)
   - An offline fallback model (TF-IDF + Logistic Regression)
   - Pattern-based detection of polished, AI-written phishing
   - Email header analysis (SPF / DKIM / DMARC / Reply-To / domains)
@@ -21,7 +21,8 @@ warnings.filterwarnings("ignore")
 MODEL_FILE = "spam_model.pkl"
 VECT_FILE = "vectorizer.pkl"
 DATA_FILE = "spam.csv"
-HF_MODEL = "mrm8488/bert-tiny-finetuned-sms-spam-detection"
+HF_MODEL = ("my_bert_spam" if os.path.isdir("my_bert_spam")
+            else "mrm8488/bert-tiny-finetuned-sms-spam-detection")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
