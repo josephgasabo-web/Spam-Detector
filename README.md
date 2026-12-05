@@ -115,6 +115,15 @@ The transformer was trained on SMS messages, so long emails may score less relia
 | scikit-learn + pandas | Offline fallback model |
 | `re` (built-in) | Phishing patterns, header parsing, explainability |
 
+## Training my own model
+I fine-tuned [prajjwal1/bert-tiny](https://huggingface.co/prajjwal1/bert-tiny) on the
+SMS Spam Collection dataset (5,572 messages, 80/20 train/test split) with `train_bert.py`.
+
+Results on 1,115 held-out messages: accuracy 99.2%, spam precision 97.9%, spam recall 96.0%.
+
+To retrain: download `spam.csv` from Kaggle into this folder, then run
+`python train_bert.py`. The detector uses `my_bert_spam/` automatically.
+
 ## 👤 Author
 
 **Joseph Coclet Gasabo**
