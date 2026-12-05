@@ -63,7 +63,7 @@ Phishing used to be easy to spot by its spelling mistakes. Now that anyone can g
 ## 🚀 Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/spam-detector.git
+git clone https://github.com/josephgasabo-web/spam-detector.git
 cd spam-detector
 pip install transformers torch pandas scikit-learn
 python spam_detector.py
